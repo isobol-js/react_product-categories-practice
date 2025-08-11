@@ -20,12 +20,13 @@ export default function Filters({
   }
 
   return (
-    <nav className="panel">
-      <p className="panel-heading">Filters</p>
+    <nav className="panel" data-cy="FiltersPanel">
+      <p className="panel-heading" data-cy="FiltersHeading">Filters</p>
 
       <p className="panel-tabs has-text-weight-bold">
         <a
           href="#/"
+          data-cy="FilterAllUsers"
           className={selectedUserId === null ? 'is-active' : ''}
           onClick={e => {
             e.preventDefault();
@@ -38,6 +39,8 @@ export default function Filters({
           <a
             href="#/"
             key={user.id}
+            data-cy="FilterUser"
+            data-user-id={user.id}
             className={selectedUserId === user.id ? 'is-active' : ''}
             onClick={e => {
               e.preventDefault();
@@ -52,6 +55,7 @@ export default function Filters({
       <div className="panel-block">
         <p className="control has-icons-left has-icons-right">
           <input
+            data-cy="SearchField"
             type="text"
             className="input"
             placeholder="Search"
@@ -64,6 +68,7 @@ export default function Filters({
           {searchText && (
             <span className="icon is-right">
               <button
+                data-cy="ClearButton"
                 type="button"
                 className="delete"
                 onClick={() => setSearchText('')}
@@ -73,9 +78,10 @@ export default function Filters({
         </p>
       </div>
 
-      <div className="panel-block is-flex-wrap-wrap">
+      <div className="panel-block is-flex-wrap-wrap" data-cy="CategoryFilters">
         <a
           href="#/"
+          data-cy="AllCategories"
           className={`button is-success mr-6 ${selectedCategories.length === 0 ? 'is-outlined' : ''}`}
           onClick={e => {
             e.preventDefault();
@@ -88,6 +94,8 @@ export default function Filters({
           <a
             href="#/"
             key={cat.id}
+            data-cy="Category"
+            data-category-id={cat.id}
             className={`button mr-2 my-1 ${selectedCategories.includes(cat.id) ? 'is-info' : ''}`}
             onClick={e => {
               e.preventDefault();
@@ -102,6 +110,7 @@ export default function Filters({
       <div className="panel-block">
         <a
           href="#/"
+          data-cy="ResetAllButton"
           className="button is-link is-outlined is-fullwidth"
           onClick={e => {
             e.preventDefault();
