@@ -21,7 +21,9 @@ export default function Filters({
 
   return (
     <nav className="panel" data-cy="FiltersPanel">
-      <p className="panel-heading" data-cy="FiltersHeading">Filters</p>
+      <p className="panel-heading" data-cy="FiltersHeading">
+        Filters
+      </p>
 
       <p className="panel-tabs has-text-weight-bold">
         <a

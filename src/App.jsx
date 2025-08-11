@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import './App.scss';
 
 import usersFromServer from './api/users';
@@ -17,7 +17,6 @@ export const App = () => {
     const category = categoriesFromServer.find(
       cat => cat.id === product.categoryId,
     );
-
     const user = usersFromServer.find(u => u.id === category.ownerId);
 
     return { ...product, category, user };
@@ -36,16 +35,18 @@ export const App = () => {
     return matchUser && matchSearch && matchCategory;
   });
 
-  function resetFilters() {
+  const resetFilters = useCallback(() => {
     setSelectedUserId(null);
     setSearchText('');
     setSelectedCategories([]);
-  }
+  }, []);
 
   return (
     <div className="section" data-cy="AppRoot">
       <div className="container">
-        <h1 className="title" data-cy="PageTitle">Product Categories</h1>
+        <h1 className="title" data-cy="PageTitle">
+          Product Categories
+        </h1>
 
         <div className="block">
           <Filters
@@ -63,7 +64,9 @@ export const App = () => {
 
         <div className="box table-container">
           {visibleProducts.length === 0 ? (
-            <p data-cy="NoMatchingMessage">No products matching selected criteria</p>
+            <p data-cy="NoMatchingMessage">
+              No products matching selected criteria
+            </p>
           ) : (
             <table
               data-cy="ProductTable"
@@ -71,46 +74,10 @@ export const App = () => {
             >
               <thead>
                 <tr>
-                  <th>
-                    <span className="is-flex is-flex-wrap-nowrap">
-                      ID
-                      <a href="#/" data-cy="SortById">
-                        <span className="icon">
-                          <i className="fas fa-sort" />
-                        </span>
-                      </a>
-                    </span>
-                  </th>
-                  <th>
-                    <span className="is-flex is-flex-wrap-nowrap">
-                      Product
-                      <a href="#/" data-cy="SortByProduct">
-                        <span className="icon">
-                          <i className="fas fa-sort-down" />
-                        </span>
-                      </a>
-                    </span>
-                  </th>
-                  <th>
-                    <span className="is-flex is-flex-wrap-nowrap">
-                      Category
-                      <a href="#/" data-cy="SortByCategory">
-                        <span className="icon">
-                          <i className="fas fa-sort-up" />
-                        </span>
-                      </a>
-                    </span>
-                  </th>
-                  <th>
-                    <span className="is-flex is-flex-wrap-nowrap">
-                      User
-                      <a href="#/" data-cy="SortByUser">
-                        <span className="icon">
-                          <i className="fas fa-sort" />
-                        </span>
-                      </a>
-                    </span>
-                  </th>
+                  <th>ID</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>User</th>
                 </tr>
               </thead>
               <tbody>
